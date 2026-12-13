@@ -1,178 +1,809 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
 <title>ARTEMICS — AI Platform</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#050914;--panel:#0c1424;--line:#1c2940;--text:#edf4ff;--muted:#8292aa;--blue:#65baff}
-@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);height:100dvh;overflow:hidden}
-button,input{font:inherit}button{cursor:pointer;color:inherit}
-.app{height:100dvh;display:flex;position:relative;overflow:hidden;background:radial-gradient(ellipse at 55% 45%,#102440 0%,#081323 38%,#050914 75%)}
-.sidebar{width:265px;flex:0 0 265px;background:rgba(8,15,28,.96);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px;transition:width .35s,flex-basis .35s,padding .35s;z-index:10;overflow:hidden;white-space:nowrap}
-.sidebar.closed{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0}
+:root{
+  --bg:#071426;
+  --panel:#0c192b;
+  --line:#24364b;
+  --text:#f1f7ff;
+  --muted:#a4b6ca;
+  --blue:#83caff;
+}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100dvh;
+  overflow:hidden
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+.app{
+  height:100dvh;
+  display:flex;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(#071426,#102b43 70%,#172e42)
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:265px;
+  flex:0 0 265px;
+  background:rgba(7,16,30,.97);
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  padding:22px 15px;
+  transition:width .35s,flex-basis .35s,padding .35s,transform .35s;
+  z-index:10;
+  overflow:hidden;
+  white-space:nowrap
+}
+.sidebar.closed{
+  width:0;
+  flex-basis:0;
+  padding-left:0;
+  padding-right:0;
+  border:0
+}
 .sidebar.closed>*{opacity:0;pointer-events:none}
-.brand{font-size:21px;font-weight:800;letter-spacing:3px;padding:5px 10px 35px}
+.brand{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:3px;
+  padding:5px 10px 35px
+}
 .brand span,.top-brand span{color:var(--blue)}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between}
 .close-sidebar{display:none}
-.nav-label{font-size:10px;letter-spacing:2px;color:#63748c;padding:12px}
-.nav-btn{width:100%;display:flex;align-items:center;gap:13px;padding:13px 14px;border:0;background:transparent;border-radius:11px;color:#aab9ce;text-align:left;margin-bottom:5px;white-space:nowrap;transition:.2s}
-.nav-btn:hover,.nav-btn.active{background:#17263c;color:white}
-.nav-btn.active{box-shadow:inset 2px 0 #65baff}
+.nav-label{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#8194aa;
+  padding:12px
+}
+.nav-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  border:0;
+  background:transparent;
+  border-radius:11px;
+  color:#b6c7d9;
+  text-align:left;
+  margin-bottom:5px;
+  white-space:nowrap;
+  transition:.2s
+}
+.nav-btn:hover,.nav-btn.active{
+  background:#1a3049;
+  color:white
+}
+.nav-btn.active{box-shadow:inset 2px 0 var(--blue)}
 .nav-icon{font-size:17px;width:20px;text-align:center}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding-top:15px
+}
 .user-box{display:flex;align-items:center;gap:11px;padding:12px}
-.avatar{width:35px;height:35px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#56baff,#7667ff);display:grid;place-items:center;font-weight:700}
+.avatar{
+  width:35px;height:35px;flex-shrink:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,#56baff,#7667ff);
+  display:grid;place-items:center;font-weight:700
+}
 .user-info small{display:block;color:var(--muted);margin-top:3px}
 .overlay{display:none}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
-.topbar{height:65px;flex-shrink:0;display:flex;align-items:center;padding:0 22px;gap:15px;position:relative;z-index:3}
-.menu-btn{width:40px;height:40px;flex-shrink:0;border:1px solid var(--line);background:#101b2c;border-radius:12px;font-size:20px;transition:.2s}
-.menu-btn:hover{background:#1c304a}
+
+/* MAIN */
+.main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  isolation:isolate
+}
+.topbar{
+  height:65px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  padding:0 22px;
+  gap:15px;
+  position:relative;
+  z-index:5
+}
+.menu-btn{
+  width:40px;height:40px;flex-shrink:0;
+  border:1px solid #ffffff25;
+  background:#10243b;
+  border-radius:12px;
+  font-size:20px;
+  transition:.2s
+}
+.menu-btn:hover{background:#203c59}
 .top-brand{font-weight:750;letter-spacing:2px;font-size:14px}
-.top-right{margin-left:auto;color:#8094ad;font-size:12px;letter-spacing:1px}
-.space{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.stars{position:absolute;inset:-50%;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 30% 70%,#9ddaff 99%,transparent),radial-gradient(2px 2px at 60% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 80% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 15%,#9ddaff 99%,transparent);background-size:240px 220px;opacity:.65;animation:starDrift 90s linear infinite}
-@keyframes starDrift{to{transform:translate(-100px,80px)}}
-.shooting{position:absolute;width:150px;height:1px;background:linear-gradient(90deg,transparent,#b8e7ff,transparent);transform:rotate(-35deg);opacity:0;animation:shoot 6s linear infinite}
-.s1{top:20%;left:75%;animation-delay:1s}.s2{top:55%;left:15%;animation-delay:3.5s}.s3{top:75%;left:65%;animation-delay:5s}
-@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}5%{opacity:1}25%{opacity:0;transform:translate(-260px,180px) rotate(-35deg)}100%{opacity:0}}
-.earth-wrap{width:205px;height:205px;position:relative;margin:0 auto 32px;filter:drop-shadow(0 0 35px #2589d966);animation:float 6s ease-in-out infinite}
-.earth{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 28%,#c8f4ff 0%,transparent 4%),radial-gradient(ellipse at 35% 40%,#3dba86 0 8%,transparent 9%),radial-gradient(ellipse at 65% 30%,#50b77d 0 11%,transparent 12%),radial-gradient(ellipse at 60% 68%,#51b87e 0 13%,transparent 14%),radial-gradient(ellipse at 27% 75%,#4aa978 0 8%,transparent 9%),radial-gradient(circle at 35% 30%,#8be7ff 0%,#248bd4 35%,#07509c 65%,#061b4d 100%);box-shadow:inset -25px -15px 40px #020a27,inset 12px 8px 25px #c0f5ff88,0 0 45px #298be477}
-.earth:before{content:"";position:absolute;inset:-10%;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 18%,#ffffff12 19%,transparent 21%);animation:earthSpin 12s linear infinite}
-.earth:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 35%,#ffffff18 48%,transparent 65%)}
-.earth-glow{position:absolute;inset:-12px;border-radius:50%;border:1px solid #8bd7ff55;box-shadow:0 0 25px #43aaff33}
-@keyframes earthSpin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-12px)}}
-.content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 20px 120px;overflow-y:auto}
-.eyebrow{font-size:10px;letter-spacing:4px;color:#75bfff;margin-bottom:18px}
-h1{font-size:clamp(32px,6vw,48px);font-weight:650;letter-spacing:-1.5px;margin-bottom:12px}
-h1 span{background:linear-gradient(90deg,#fff,#76c9ff,#a9a1ff);background-clip:text;color:transparent}
-.subtitle{font-size:14px;color:#91a4bd;line-height:1.8;max-width:420px}
-.prompt-area{position:absolute;z-index:4;bottom:25px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 36px))}
-.prompt-box{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 19px;background:rgba(8,17,33,.96);border:1px solid transparent;border-radius:18px;box-shadow:0 12px 50px #0008;backdrop-filter:blur(20px);position:relative;isolation:isolate;transition:.3s}
-.prompt-box:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle),#253c65,#54baff,#8c68ff,#263c68,#54baff,#253c65);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;animation:cosmicBorder 7s linear infinite}
-.prompt-box:after{content:"";position:absolute;inset:-5px;border-radius:22px;background:conic-gradient(from var(--angle),transparent,#398cff44,transparent,#8b5cff33,transparent);filter:blur(12px);z-index:-2;animation:cosmicBorder 7s linear infinite;opacity:.65}
-@keyframes cosmicBorder{to{--angle:360deg}}
-.prompt-box:focus-within{box-shadow:0 0 22px #438fff35,0 12px 50px #0008}
-.prompt-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:14px;position:relative;z-index:1}
-.prompt-box input::placeholder{color:#74859c}
-.send{width:40px;height:40px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(135deg,#4bb5ff,#647aff);font-size:19px;color:white;transition:.2s}
-.send:hover{transform:scale(1.06)}.send:disabled{opacity:.5;cursor:wait}
-.footer-note{text-align:center;color:#596b82;font-size:10px;margin-top:12px}
-.chat-view{display:none;position:relative;z-index:2;flex:1;overflow:auto;padding:25px max(20px,calc((100% - 720px)/2)) 120px;scroll-behavior:smooth}
+.top-right{
+  margin-left:auto;
+  color:#c0d1e3;
+  font-size:11px;
+  letter-spacing:1px
+}
+
+/* CHRISTMAS BACKGROUND */
+.christmas-scene{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 78% 19%,#e4f3ff 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 19%,#d5eaff33 0 48px,transparent 90px),
+    linear-gradient(180deg,#071326 0%,#102944 58%,#24465c 100%)
+}
+.moon{
+  position:absolute;
+  width:66px;height:66px;
+  border-radius:50%;
+  top:13%;right:17%;
+  background:#e8f2ff;
+  box-shadow:0 0 35px #b9dfff66,0 0 90px #8bbfff22
+}
+.moon:after{
+  content:"";
+  position:absolute;
+  width:62px;height:62px;
+  left:17px;top:-7px;
+  border-radius:50%;
+  background:#0c2037
+}
+.sky-stars{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 30% 40%,#d8efff 99%,transparent),
+    radial-gradient(1px 1px at 60% 15%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 85% 35%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 45% 12%,#fff 99%,transparent);
+  background-size:220px 180px;
+  animation:twinkle 4s ease-in-out infinite alternate
+}
+@keyframes twinkle{to{opacity:.4}}
+
+.snow{
+  position:absolute;
+  inset:-100px 0 0;
+  opacity:.75;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),
+    radial-gradient(2px 2px at 100px 120px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 180px 70px,#fff 99%,transparent),
+    radial-gradient(2px 2px at 240px 180px,#fff 99%,transparent);
+  background-size:270px 230px;
+  animation:snowfall 13s linear infinite
+}
+.snow.two{
+  opacity:.4;
+  background-size:190px 170px;
+  animation-duration:19s;
+  animation-delay:-7s
+}
+@keyframes snowfall{
+  to{transform:translateY(230px)}
+}
+
+/* VILLAGE */
+.mountains{
+  position:absolute;
+  bottom:105px;
+  width:100%;
+  height:36%;
+  background:#1b354d;
+  clip-path:polygon(0 70%,15% 20%,27% 60%,43% 10%,59% 63%,74% 22%,88% 65%,100% 28%,100% 100%,0 100%)
+}
+.mountains:after{
+  content:"";
+  position:absolute;inset:0;
+  background:#e8f3ff;
+  clip-path:polygon(15% 20%,20% 42%,15% 34%,11% 45%,43% 10%,49% 39%,43% 28%,38% 43%,74% 22%,80% 44%,74% 35%,69% 48%)
+}
+.ground{
+  position:absolute;
+  bottom:-5px;
+  width:100%;
+  height:145px;
+  background:linear-gradient(#dcecff,#a8c5dc);
+  border-radius:50% 50% 0 0 / 15% 15% 0 0
+}
+.house{
+  position:absolute;
+  bottom:65px;
+  width:105px;height:75px;
+  background:#26394d;
+  border:2px solid #a8c7df;
+  box-shadow:0 0 20px #f6dba622
+}
+.house:before{
+  content:"";
+  position:absolute;
+  top:-38px;left:-10px;
+  width:120px;height:45px;
+  background:#dcecff;
+  clip-path:polygon(50% 0,100% 100%,0 100%)
+}
+.house:after{
+  content:"";
+  position:absolute;
+  top:24px;left:17px;
+  width:18px;height:22px;
+  background:#ffd991;
+  box-shadow:49px 0 #ffd991,0 0 13px #ffd991,49px 0 13px #ffd991
+}
+.house.h1{left:12%;transform:scale(.8)}
+.house.h2{right:12%;transform:scale(1.1)}
+.house.h3{left:43%;bottom:50px;transform:scale(.7)}
+.tree{
+  position:absolute;
+  bottom:78px;
+  width:0;height:0;
+  border-left:27px solid transparent;
+  border-right:27px solid transparent;
+  border-bottom:92px solid #153c37;
+  filter:drop-shadow(0 0 9px #8ce5bc22)
+}
+.tree:before{
+  content:"";
+  position:absolute;
+  left:-21px;top:30px;
+  border-left:21px solid transparent;
+  border-right:21px solid transparent;
+  border-bottom:70px solid #1c594a
+}
+.tree:after{
+  content:"";
+  position:absolute;
+  top:55px;left:-3px;
+  width:6px;height:6px;border-radius:50%;
+  background:#ffe39a;
+  box-shadow:12px -23px #e9bfff,-12px -38px #ffe39a,4px -54px #a8dcff
+}
+.tree.t1{left:5%;transform:scale(1.2)}
+.tree.t2{right:5%;transform:scale(1.35)}
+.tree.t3{left:30%;transform:scale(.75)}
+.tree.t4{right:30%;transform:scale(.8)}
+
+/* SANTA SLEIGH */
+.sleigh{
+  position:absolute;
+  top:27%;
+  left:-180px;
+  font-size:32px;
+  filter:drop-shadow(0 0 12px #ffd88a);
+  animation:sleighFlight 22s linear infinite;
+  animation-delay:4s;
+  white-space:nowrap
+}
+.sleigh:after{
+  content:"";
+  position:absolute;
+  width:100px;height:2px;
+  top:20px;right:40px;
+  background:linear-gradient(90deg,transparent,#ffe6a8);
+  filter:blur(2px)
+}
+@keyframes sleighFlight{
+  0%{transform:translateX(0) translateY(0)}
+  100%{transform:translateX(calc(100vw + 250px)) translateY(-45px)}
+}
+
+/* DASHBOARD */
+.content{
+  position:relative;
+  z-index:1;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px 20px 120px;
+  overflow-y:auto
+}
+.welcome-panel{
+  width:min(620px,100%);
+  padding:35px 25px;
+  border:1px solid #c4e4ff2b;
+  border-radius:24px;
+  background:rgba(5,16,31,.66);
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 70px #0005;
+  animation:panelEnter 1s ease both
+}
+@keyframes panelEnter{
+  from{opacity:0;transform:translateY(22px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.ai-symbol{
+  width:70px;height:70px;
+  margin:0 auto 22px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:30px;
+  border:1px solid #8ccfff77;
+  background:radial-gradient(circle,#27537b,#10233c);
+  box-shadow:0 0 35px #56baff33;
+  animation:symbolGlow 3s ease-in-out infinite alternate
+}
+@keyframes symbolGlow{
+  to{box-shadow:0 0 45px #56baff77}
+}
+.eyebrow{
+  font-size:10px;
+  letter-spacing:4px;
+  color:#a7d9ff;
+  margin-bottom:15px
+}
+h1{
+  font-size:clamp(30px,6vw,45px);
+  font-weight:650;
+  letter-spacing:-1.5px;
+  margin-bottom:15px
+}
+h1 span{
+  background:linear-gradient(90deg,#fff,#9bd8ff,#d1c5ff);
+  background-clip:text;
+  color:transparent
+}
+.intro-text{
+  color:#d2dfed;
+  font-size:14px;
+  line-height:1.9;
+  min-height:84px;
+  max-width:480px;
+  margin:0 auto
+}
+.cursor{
+  display:inline-block;
+  width:2px;height:15px;
+  background:#9bd8ff;
+  margin-left:3px;
+  vertical-align:middle;
+  animation:blink .8s steps(2) infinite
+}
+@keyframes blink{50%{opacity:0}}
+.start-btn{
+  margin-top:22px;
+  padding:13px 25px;
+  border:1px solid #a8d9ff77;
+  border-radius:13px;
+  background:linear-gradient(135deg,#317cb2,#526bd0);
+  color:white;
+  font-weight:650;
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:.4s
+}
+.start-btn.visible{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto
+}
+.start-btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.normal-home{display:none}
+.normal-home.visible{display:block;animation:panelEnter .6s ease}
+.normal-home .subtitle{
+  font-size:14px;color:#d2dfed;line-height:1.8;
+  max-width:420px
+}
+
+/* PROMPT */
+.prompt-area{
+  display:none;
+  position:absolute;
+  z-index:4;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(680px,calc(100% - 36px))
+}
+.prompt-area.visible{display:block;animation:appear .4s ease}
+.prompt-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px 10px 19px;
+  background:rgba(8,17,33,.96);
+  border:1px solid #6cbbff66;
+  border-radius:18px;
+  box-shadow:0 12px 50px #0008,0 0 20px #398cff22;
+  backdrop-filter:blur(15px);
+  transition:.3s
+}
+.prompt-box:focus-within{
+  box-shadow:0 0 25px #438fff55,0 12px 50px #0008
+}
+.prompt-box input{
+  flex:1;min-width:0;
+  background:transparent;border:0;outline:0;
+  color:white;font-size:14px
+}
+.prompt-box input::placeholder{color:#91a6bd}
+.send{
+  width:40px;height:40px;flex-shrink:0;
+  border:0;border-radius:12px;
+  background:linear-gradient(135deg,#4bb5ff,#647aff);
+  font-size:19px;color:white;
+  transition:.2s
+}
+.send:hover{transform:scale(1.06)}
+.send:disabled{opacity:.5;cursor:wait}
+.footer-note{
+  text-align:center;color:#d0deec;
+  font-size:10px;margin-top:12px;
+  text-shadow:0 1px 5px #000
+}
+
+/* CHAT */
+.chat-view{
+  display:none;
+  position:relative;
+  z-index:2;
+  flex:1;
+  overflow:auto;
+  padding:25px max(20px,calc((100% - 720px)/2)) 120px;
+  scroll-behavior:smooth
+}
 .chat-view.show{display:block;animation:appear .4s ease}
 .content.hide{display:none}
-.message{padding:16px 19px;border-radius:16px;margin:15px 0;max-width:85%;line-height:1.7;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;animation:appear .3s ease}
-.message.user{margin-left:auto;background:#1a3553;border:1px solid #315577}
-.message.ai{background:#101d30;border:1px solid #253952;color:#d9e8f8}
+.message{
+  padding:16px 19px;
+  border-radius:16px;
+  margin:15px 0;
+  max-width:85%;
+  line-height:1.7;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  animation:appear .3s ease;
+  backdrop-filter:blur(10px)
+}
+.message.user{
+  margin-left:auto;
+  background:#1a3553;
+  border:1px solid #315577
+}
+.message.ai{
+  background:#101d30ed;
+  border:1px solid #253952;
+  color:#d9e8f8
+}
 .message.error{border-color:#8d4545;color:#ffb9b9}
 .typing{display:flex;gap:5px;align-items:center}
-.typing i{width:6px;height:6px;border-radius:50%;background:#75bfff;animation:dot 1s infinite alternate}
-.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.typing i{
+  width:6px;height:6px;border-radius:50%;
+  background:#75bfff;
+  animation:dot 1s infinite alternate
+}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
 @keyframes dot{to{opacity:.2;transform:translateY(-4px)}}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* MOBILE */
 @media(max-width:650px){
-.sidebar{position:absolute;top:0;bottom:0;left:0;width:270px;flex-basis:270px;box-shadow:15px 0 50px #0008;transition:transform .35s}
-.sidebar.closed{width:270px;flex-basis:270px;padding:22px 15px;border-right:1px solid var(--line);transform:translateX(-105%)}
-.sidebar.closed>*{opacity:0;pointer-events:none}
-.close-sidebar{display:block;margin-left:auto;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#101b2c;font-size:18px}
-.sidebar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
-.sidebar-head .brand{padding:5px 10px}
-.overlay{position:absolute;inset:0;background:#0009;z-index:8;opacity:0;pointer-events:none;display:block;transition:opacity .35s}
-.overlay.visible{opacity:1;pointer-events:auto}
-.topbar{padding:0 15px}.earth-wrap{width:165px;height:165px}
-.content{padding-bottom:115px}h1{font-size:34px}
+  .sidebar{
+    position:absolute;top:0;bottom:0;left:0;
+    width:270px;flex-basis:270px;
+    box-shadow:15px 0 50px #0008;
+    transition:transform .35s
+  }
+  .sidebar.closed{
+    width:270px;flex-basis:270px;
+    padding:22px 15px;
+    border-right:1px solid var(--line);
+    transform:translateX(-105%)
+  }
+  .sidebar.closed>*{opacity:0;pointer-events:none}
+  .close-sidebar{
+    display:block;margin-left:auto;
+    width:32px;height:32px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#101b2c;font-size:18px
+  }
+  .overlay{
+    position:absolute;inset:0;
+    background:#0009;z-index:8;
+    opacity:0;pointer-events:none;
+    display:block;transition:opacity .35s
+  }
+  .overlay.visible{opacity:1;pointer-events:auto}
+  .topbar{padding:0 15px}
+  .content{padding:20px 15px 115px}
+  .welcome-panel{padding:28px 18px}
+  .moon{width:48px;height:48px}
+  .moon:after{width:46px;height:46px}
+  .house.h1{left:2%}
+  .house.h2{right:2%}
+  .tree.t1{left:0}
+  .tree.t2{right:0}
+  .tree.t3{left:25%}
+  .tree.t4{right:25%}
+  .prompt-area{bottom:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important
+  }
 }
 </style>
 </head>
+
 <body>
 <div class="app">
-<aside class="sidebar" id="sidebar">
+
+<aside class="sidebar closed" id="sidebar">
   <div class="sidebar-head">
     <div class="brand">ARTEM<span>ICS</span></div>
     <button class="close-sidebar" onclick="toggleSidebar()">×</button>
   </div>
+
   <div class="nav-label">WORKSPACE</div>
-  <button class="nav-btn active" onclick="goHome(this)"><span class="nav-icon">⌂</span>Dashboard</button>
-  <button class="nav-btn" onclick="newChat(this)"><span class="nav-icon">＋</span>New Chat</button>
-  <button class="nav-btn" onclick="showNotice('Explore segera hadir.',this)"><span class="nav-icon">◈</span>Explore</button>
-  <button class="nav-btn" onclick="showNotice('Library segera hadir.',this)"><span class="nav-icon">▤</span>Library</button>
+  <button class="nav-btn active" onclick="goHome(this)">
+    <span class="nav-icon">⌂</span>Dashboard
+  </button>
+  <button class="nav-btn" onclick="newChat(this)">
+    <span class="nav-icon">＋</span>New Chat
+  </button>
+  <button class="nav-btn" onclick="showNotice('Explore segera hadir.',this)">
+    <span class="nav-icon">◈</span>Explore
+  </button>
+  <button class="nav-btn" onclick="showNotice('Library segera hadir.',this)">
+    <span class="nav-icon">▤</span>Library
+  </button>
+
   <div class="sidebar-bottom">
-    <button class="nav-btn" onclick="showNotice('Pengaturan segera hadir.',this)"><span class="nav-icon">⚙</span>Settings</button>
-    <div class="user-box"><div class="avatar">U</div><div class="user-info">User<small>Personal account</small></div></div>
+    <button class="nav-btn" onclick="showNotice('Pengaturan segera hadir.',this)">
+      <span class="nav-icon">⚙</span>Settings
+    </button>
+    <div class="user-box">
+      <div class="avatar">U</div>
+      <div class="user-info">User<small>Personal account</small></div>
+    </div>
   </div>
 </aside>
 
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
 <main class="main">
-  <header class="topbar">
-    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-    <div class="top-brand">ARTEM<span>ICS</span></div>
-    <div class="top-right">AI PLATFORM</div>
-  </header>
-  <div class="space">
-    <div class="stars"></div><div class="shooting s1"></div>
-    <div class="shooting s2"></div><div class="shooting s3"></div>
+
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="top-brand">ARTEM<span>ICS</span></div>
+  <div class="top-right">AI PLATFORM</div>
+</header>
+
+<!-- CHRISTMAS SCENE -->
+<div class="christmas-scene">
+  <div class="sky-stars"></div>
+  <div class="moon"></div>
+  <div class="sleigh">🛷</div>
+
+  <div class="mountains"></div>
+
+  <div class="house h1"></div>
+  <div class="house h2"></div>
+  <div class="house h3"></div>
+
+  <div class="tree t1"></div>
+  <div class="tree t2"></div>
+  <div class="tree t3"></div>
+  <div class="tree t4"></div>
+
+  <div class="ground"></div>
+  <div class="snow"></div>
+  <div class="snow two"></div>
+</div>
+
+<!-- DASHBOARD WELCOME -->
+<section class="content" id="home">
+
+  <div class="welcome-panel" id="firstWelcome">
+    <div class="ai-symbol">✧</div>
+    <div class="eyebrow">A NEW INTELLIGENCE EXPERIENCE</div>
+    <h1>Halo, <span>Selamat Datang.</span></h1>
+
+    <p class="intro-text">
+      <span id="typedText"></span><span class="cursor" id="cursor"></span>
+    </p>
+
+    <button class="start-btn" id="startButton" onclick="finishWelcome()">
+      Mulai Percakapan →
+    </button>
   </div>
-  <section class="content" id="home">
-    <div class="earth-wrap"><div class="earth-glow"></div><div class="earth"></div></div>
+
+  <div class="normal-home" id="normalHome">
+    <div class="ai-symbol">✧</div>
     <div class="eyebrow">YOUR DIGITAL INTELLIGENCE</div>
     <h1>Halo, <span>Ardian.</span></h1>
-    <p class="subtitle">WELCOME TO ARTEMICS.<br>Jelajahi ide, temukan jawaban, dan ciptakan sesuatu yang luar biasa.</p>
-  </section>
-  <section class="chat-view" id="chat"></section>
-  <div class="prompt-area">
-    <form class="prompt-box" id="promptForm">
-      <input id="promptInput" type="text" placeholder="Tanyakan sesuatu kepada ARTEMICS..." autocomplete="off">
-      <button class="send" id="sendButton" type="submit">↑</button>
-    </form>
-    <div class="footer-note">ARTEMICS AI · INTELLIGENCE BEYOND LIMITS</div>
+    <p class="subtitle">
+      Selamat datang kembali di ARTEMICS.<br>
+      Apa yang ingin kamu eksplorasi hari ini?
+    </p>
   </div>
+
+</section>
+
+<section class="chat-view" id="chat"></section>
+
+<div class="prompt-area" id="promptArea">
+  <form class="prompt-box" id="promptForm">
+    <input id="promptInput" type="text"
+      placeholder="Tanyakan sesuatu kepada ARTEMIS..."
+      autocomplete="off">
+    <button class="send" id="sendButton" type="submit">↑</button>
+  </form>
+  <div class="footer-note">
+    ARTEMICS AI · INTELLIGENCE BEYOND LIMITS
+  </div>
+</div>
+
 </main>
 </div>
 
 <script>
 const API_URL = "https://artemics-ai.rafi13ardian.workers.dev/";
+
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
 const home = document.getElementById("home");
 const chat = document.getElementById("chat");
 const input = document.getElementById("promptInput");
 const sendButton = document.getElementById("sendButton");
+const promptArea = document.getElementById("promptArea");
+
+const firstWelcome = document.getElementById("firstWelcome");
+const normalHome = document.getElementById("normalHome");
+const typedText = document.getElementById("typedText");
+const cursor = document.getElementById("cursor");
+const startButton = document.getElementById("startButton");
 
 let history = [];
 let busy = false;
+let typingTimer = null;
+
+const welcomeMessage =
+"Namaku ARTEMIS. Aku hadir sebagai asisten AI yang siap menemanimu mencari informasi, mengembangkan ide, dan menjelajahi berbagai kemungkinan baru. Senang bisa menjadi bagian dari perjalananmu bersama ARTEMICS.";
 
 function toggleSidebar(){
   sidebar.classList.toggle("closed");
+
   if(window.innerWidth <= 650){
-    overlay.classList.toggle("visible",!sidebar.classList.contains("closed"));
+    overlay.classList.toggle(
+      "visible",
+      !sidebar.classList.contains("closed")
+    );
   }else{
     overlay.classList.remove("visible");
   }
 }
 
 function setActive(button){
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.remove("active");
+  });
   if(button) button.classList.add("active");
 }
 
+/* FIRST LOGIN */
+function typeWelcome(){
+  let index = 0;
+
+  function typeNext(){
+    if(index < welcomeMessage.length){
+      typedText.textContent += welcomeMessage.charAt(index);
+      index++;
+      typingTimer = setTimeout(typeNext,30);
+    }else{
+      cursor.style.display = "none";
+      startButton.classList.add("visible");
+    }
+  }
+
+  typeNext();
+}
+
+function finishWelcome(){
+  localStorage.setItem("artemics-welcome-seen","true");
+
+  firstWelcome.style.display = "none";
+  normalHome.classList.add("visible");
+  promptArea.classList.add("visible");
+
+  input.focus();
+}
+
+function initializeDashboard(){
+  const seen = localStorage.getItem("artemics-welcome-seen");
+
+  if(seen){
+    firstWelcome.style.display = "none";
+    normalHome.classList.add("visible");
+    promptArea.classList.add("visible");
+  }else{
+    firstWelcome.style.display = "block";
+    normalHome.classList.remove("visible");
+    promptArea.classList.remove("visible");
+    typeWelcome();
+  }
+}
+
+/* NAVIGATION */
 function goHome(button){
   home.classList.remove("hide");
   chat.classList.remove("show");
   chat.innerHTML = "";
   history = [];
+
   localStorage.removeItem("artemics-history");
+
   if(button) setActive(button);
+
+  const seen = localStorage.getItem("artemics-welcome-seen");
+
+  if(seen){
+    firstWelcome.style.display = "none";
+    normalHome.classList.add("visible");
+    promptArea.classList.add("visible");
+  }else{
+    initializeDashboard();
+  }
+
+  if(window.innerWidth <= 650 &&
+     !sidebar.classList.contains("closed")){
+    toggleSidebar();
+  }
 }
 
 function newChat(button){
-  goHome();
+  home.classList.remove("hide");
+  chat.classList.remove("show");
+  chat.innerHTML = "";
+  history = [];
+
+  localStorage.removeItem("artemics-history");
+
+  firstWelcome.style.display = "none";
+  normalHome.classList.add("visible");
+  promptArea.classList.add("visible");
+
   setActive(button);
   input.focus();
-  if(window.innerWidth <= 650 && !sidebar.classList.contains("closed")) toggleSidebar();
+
+  if(window.innerWidth <= 650 &&
+     !sidebar.classList.contains("closed")){
+    toggleSidebar();
+  }
 }
 
 function showNotice(message,button){
@@ -180,6 +811,7 @@ function showNotice(message,button){
   alert(message);
 }
 
+/* CHAT */
 function addMessage(text,type){
   const div = document.createElement("div");
   div.className = "message " + type;
@@ -200,7 +832,10 @@ function showTyping(){
 
 function saveHistory(){
   try{
-    localStorage.setItem("artemics-history",JSON.stringify(history));
+    localStorage.setItem(
+      "artemics-history",
+      JSON.stringify(history)
+    );
   }catch(e){}
 }
 
@@ -230,10 +865,14 @@ async function sendMessage(message){
     const data = await response.json();
 
     if(!response.ok){
-      throw new Error(data.error || "Gagal menghubungi ARTEMICS.");
+      throw new Error(
+        data.error || data.message || "Gagal menghubungi ARTEMIS."
+      );
     }
 
-    if(!data.reply) throw new Error("AI tidak memberikan jawaban.");
+    if(!data.reply){
+      throw new Error("AI tidak memberikan jawaban.");
+    }
 
     typing.remove();
     addMessage(data.reply,"ai");
@@ -247,7 +886,10 @@ async function sendMessage(message){
 
   }catch(error){
     typing.remove();
-    addMessage("Maaf, terjadi masalah: "+error.message,"ai error");
+    addMessage(
+      "Maaf, terjadi masalah: "+error.message,
+      "ai error"
+    );
   }finally{
     busy = false;
     sendButton.disabled = false;
@@ -257,25 +899,46 @@ async function sendMessage(message){
   }
 }
 
-document.getElementById("promptForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const value = input.value.trim();
-  if(!value || busy) return;
-  input.value = "";
-  await sendMessage(value);
-});
+document.getElementById("promptForm").addEventListener(
+  "submit",
+  async e=>{
+    e.preventDefault();
 
+    const value = input.value.trim();
+    if(!value || busy) return;
+
+    input.value = "";
+    await sendMessage(value);
+  }
+);
+
+/* RESTORE CHAT */
 function restoreHistory(){
   try{
-    const saved = JSON.parse(localStorage.getItem("artemics-history") || "[]");
+    const saved = JSON.parse(
+      localStorage.getItem("artemics-history") || "[]"
+    );
+
     if(!Array.isArray(saved)) return;
+
     history = saved;
+
     if(history.length){
       home.classList.add("hide");
       chat.classList.add("show");
+      promptArea.classList.add("visible");
+
       history.forEach(item=>{
-        const text = item.parts?.map(p=>p.text || "").join("") || "";
-        if(text) addMessage(text,item.role === "user" ? "user" : "ai");
+        const text = item.parts?.map(
+          p=>p.text || ""
+        ).join("") || "";
+
+        if(text){
+          addMessage(
+            text,
+            item.role === "user" ? "user" : "ai"
+          );
+        }
       });
     }
   }catch(e){
@@ -283,6 +946,8 @@ function restoreHistory(){
   }
 }
 
+/* START */
+initializeDashboard();
 restoreHistory();
 </script>
 </body>
