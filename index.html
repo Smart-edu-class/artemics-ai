@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,16 +9,13 @@
 :root{--bg:#050914;--panel:#0c1424;--line:#1c2940;--text:#edf4ff;--muted:#8292aa;--blue:#65baff}
 @property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);height:100dvh;overflow:hidden}
-button,input{font:inherit}
-button{cursor:pointer;color:inherit}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
 .app{height:100dvh;display:flex;position:relative;overflow:hidden;background:radial-gradient(ellipse at 55% 45%,#102440 0%,#081323 38%,#050914 75%)}
-
-/* SIDEBAR */
-.sidebar{width:265px;flex:0 0 265px;background:rgba(8,15,28,.96);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px;transition:width .35s ease,flex-basis .35s ease,padding .35s ease;z-index:10;overflow:hidden;white-space:nowrap}
+.sidebar{width:265px;flex:0 0 265px;background:rgba(8,15,28,.96);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px;transition:width .35s,flex-basis .35s,padding .35s;z-index:10;overflow:hidden;white-space:nowrap}
 .sidebar.closed{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0}
 .sidebar.closed>*{opacity:0;pointer-events:none}
 .brand{font-size:21px;font-weight:800;letter-spacing:3px;padding:5px 10px 35px}
-.brand span{color:var(--blue)}
+.brand span,.top-brand span{color:var(--blue)}
 .close-sidebar{display:none}
 .nav-label{font-size:10px;letter-spacing:2px;color:#63748c;padding:12px}
 .nav-btn{width:100%;display:flex;align-items:center;gap:13px;padding:13px 14px;border:0;background:transparent;border-radius:11px;color:#aab9ce;text-align:left;margin-bottom:5px;white-space:nowrap;transition:.2s}
@@ -30,84 +26,55 @@ button{cursor:pointer;color:inherit}
 .user-box{display:flex;align-items:center;gap:11px;padding:12px}
 .avatar{width:35px;height:35px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#56baff,#7667ff);display:grid;place-items:center;font-weight:700}
 .user-info small{display:block;color:var(--muted);margin-top:3px}
-
-/* OVERLAY */
 .overlay{display:none}
-
-/* MAIN */
 .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .topbar{height:65px;flex-shrink:0;display:flex;align-items:center;padding:0 22px;gap:15px;position:relative;z-index:3}
 .menu-btn{width:40px;height:40px;flex-shrink:0;border:1px solid var(--line);background:#101b2c;border-radius:12px;font-size:20px;transition:.2s}
 .menu-btn:hover{background:#1c304a}
 .top-brand{font-weight:750;letter-spacing:2px;font-size:14px}
-.top-brand span{color:var(--blue)}
 .top-right{margin-left:auto;color:#8094ad;font-size:12px;letter-spacing:1px}
-
-/* SPACE BACKGROUND */
 .space{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.stars{position:absolute;inset:-50%;background-image:
-radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),
-radial-gradient(1px 1px at 30% 70%,#9ddaff 99%,transparent),
-radial-gradient(2px 2px at 60% 30%,#fff 99%,transparent),
-radial-gradient(1px 1px at 80% 80%,#fff 99%,transparent),
-radial-gradient(1px 1px at 90% 15%,#9ddaff 99%,transparent);
-background-size:240px 220px;opacity:.65;animation:starDrift 90s linear infinite}
+.stars{position:absolute;inset:-50%;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 30% 70%,#9ddaff 99%,transparent),radial-gradient(2px 2px at 60% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 80% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 15%,#9ddaff 99%,transparent);background-size:240px 220px;opacity:.65;animation:starDrift 90s linear infinite}
 @keyframes starDrift{to{transform:translate(-100px,80px)}}
 .shooting{position:absolute;width:150px;height:1px;background:linear-gradient(90deg,transparent,#b8e7ff,transparent);transform:rotate(-35deg);opacity:0;animation:shoot 6s linear infinite}
-.s1{top:20%;left:75%;animation-delay:1s}
-.s2{top:55%;left:15%;animation-delay:3.5s}
-.s3{top:75%;left:65%;animation-delay:5s}
+.s1{top:20%;left:75%;animation-delay:1s}.s2{top:55%;left:15%;animation-delay:3.5s}.s3{top:75%;left:65%;animation-delay:5s}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}5%{opacity:1}25%{opacity:0;transform:translate(-260px,180px) rotate(-35deg)}100%{opacity:0}}
-
-/* EARTH */
 .earth-wrap{width:205px;height:205px;position:relative;margin:0 auto 32px;filter:drop-shadow(0 0 35px #2589d966);animation:float 6s ease-in-out infinite}
-.earth{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;
-background:
-radial-gradient(ellipse at 30% 28%,#c8f4ff 0%,transparent 4%),
-radial-gradient(ellipse at 35% 40%,#3dba86 0 8%,transparent 9%),
-radial-gradient(ellipse at 65% 30%,#50b77d 0 11%,transparent 12%),
-radial-gradient(ellipse at 60% 68%,#51b87e 0 13%,transparent 14%),
-radial-gradient(ellipse at 27% 75%,#4aa978 0 8%,transparent 9%),
-radial-gradient(circle at 35% 30%,#8be7ff 0%,#248bd4 35%,#07509c 65%,#061b4d 100%);
-box-shadow:inset -25px -15px 40px #020a27,inset 12px 8px 25px #c0f5ff88,0 0 45px #298be477}
+.earth{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 28%,#c8f4ff 0%,transparent 4%),radial-gradient(ellipse at 35% 40%,#3dba86 0 8%,transparent 9%),radial-gradient(ellipse at 65% 30%,#50b77d 0 11%,transparent 12%),radial-gradient(ellipse at 60% 68%,#51b87e 0 13%,transparent 14%),radial-gradient(ellipse at 27% 75%,#4aa978 0 8%,transparent 9%),radial-gradient(circle at 35% 30%,#8be7ff 0%,#248bd4 35%,#07509c 65%,#061b4d 100%);box-shadow:inset -25px -15px 40px #020a27,inset 12px 8px 25px #c0f5ff88,0 0 45px #298be477}
 .earth:before{content:"";position:absolute;inset:-10%;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 18%,#ffffff12 19%,transparent 21%);animation:earthSpin 12s linear infinite}
 .earth:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 35%,#ffffff18 48%,transparent 65%)}
 .earth-glow{position:absolute;inset:-12px;border-radius:50%;border:1px solid #8bd7ff55;box-shadow:0 0 25px #43aaff33}
-@keyframes earthSpin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-12px)}}
-
-/* DASHBOARD */
+@keyframes earthSpin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-12px)}}
 .content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 20px 120px;overflow-y:auto}
 .eyebrow{font-size:10px;letter-spacing:4px;color:#75bfff;margin-bottom:18px}
 h1{font-size:clamp(32px,6vw,48px);font-weight:650;letter-spacing:-1.5px;margin-bottom:12px}
 h1 span{background:linear-gradient(90deg,#fff,#76c9ff,#a9a1ff);background-clip:text;color:transparent}
 .subtitle{font-size:14px;color:#91a4bd;line-height:1.8;max-width:420px}
-
-/* COSMIC NEON PROMPT */
 .prompt-area{position:absolute;z-index:4;bottom:25px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 36px))}
-.prompt-box{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 19px;background:rgba(8,17,33,.96);border:1px solid transparent;border-radius:18px;box-shadow:0 12px 50px #0008;backdrop-filter:blur(20px);position:relative;isolation:isolate;transition:.3s ease}
-.prompt-box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle),#253c65,#54baff,#8c68ff,#263c68,#54baff,#253c65);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;animation:cosmicBorder 7s linear infinite}
-.prompt-box::after{content:"";position:absolute;inset:-5px;border-radius:22px;background:conic-gradient(from var(--angle),transparent,#398cff44,transparent,#8b5cff33,transparent);filter:blur(12px);z-index:-2;animation:cosmicBorder 7s linear infinite;opacity:.65}
+.prompt-box{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 19px;background:rgba(8,17,33,.96);border:1px solid transparent;border-radius:18px;box-shadow:0 12px 50px #0008;backdrop-filter:blur(20px);position:relative;isolation:isolate;transition:.3s}
+.prompt-box:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle),#253c65,#54baff,#8c68ff,#263c68,#54baff,#253c65);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;animation:cosmicBorder 7s linear infinite}
+.prompt-box:after{content:"";position:absolute;inset:-5px;border-radius:22px;background:conic-gradient(from var(--angle),transparent,#398cff44,transparent,#8b5cff33,transparent);filter:blur(12px);z-index:-2;animation:cosmicBorder 7s linear infinite;opacity:.65}
 @keyframes cosmicBorder{to{--angle:360deg}}
 .prompt-box:focus-within{box-shadow:0 0 22px #438fff35,0 12px 50px #0008}
 .prompt-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:14px;position:relative;z-index:1}
 .prompt-box input::placeholder{color:#74859c}
 .send{width:40px;height:40px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(135deg,#4bb5ff,#647aff);font-size:19px;color:white;transition:.2s}
-.send:hover{transform:scale(1.06)}
+.send:hover{transform:scale(1.06)}.send:disabled{opacity:.5;cursor:wait}
 .footer-note{text-align:center;color:#596b82;font-size:10px;margin-top:12px}
-
-/* CHAT */
-.chat-view{display:none;position:relative;z-index:2;flex:1;overflow:auto;padding:25px max(20px,calc((100% - 720px)/2)) 120px}
+.chat-view{display:none;position:relative;z-index:2;flex:1;overflow:auto;padding:25px max(20px,calc((100% - 720px)/2)) 120px;scroll-behavior:smooth}
 .chat-view.show{display:block;animation:appear .4s ease}
 .content.hide{display:none}
-.message{padding:16px 19px;border-radius:16px;margin:15px 0;max-width:85%;line-height:1.65;font-size:14px;animation:appear .3s ease}
+.message{padding:16px 19px;border-radius:16px;margin:15px 0;max-width:85%;line-height:1.7;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;animation:appear .3s ease}
 .message.user{margin-left:auto;background:#1a3553;border:1px solid #315577}
 .message.ai{background:#101d30;border:1px solid #253952;color:#d9e8f8}
+.message.error{border-color:#8d4545;color:#ffb9b9}
+.typing{display:flex;gap:5px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:#75bfff;animation:dot 1s infinite alternate}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{to{opacity:.2;transform:translateY(-4px)}}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-/* MOBILE */
 @media(max-width:650px){
-.sidebar{position:absolute;top:0;bottom:0;left:0;width:270px;flex-basis:270px;box-shadow:15px 0 50px #0008;transition:transform .35s ease}
+.sidebar{position:absolute;top:0;bottom:0;left:0;width:270px;flex-basis:270px;box-shadow:15px 0 50px #0008;transition:transform .35s}
 .sidebar.closed{width:270px;flex-basis:270px;padding:22px 15px;border-right:1px solid var(--line);transform:translateX(-105%)}
 .sidebar.closed>*{opacity:0;pointer-events:none}
 .close-sidebar{display:block;margin-left:auto;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#101b2c;font-size:18px}
@@ -115,67 +82,51 @@ h1 span{background:linear-gradient(90deg,#fff,#76c9ff,#a9a1ff);background-clip:t
 .sidebar-head .brand{padding:5px 10px}
 .overlay{position:absolute;inset:0;background:#0009;z-index:8;opacity:0;pointer-events:none;display:block;transition:opacity .35s}
 .overlay.visible{opacity:1;pointer-events:auto}
-.topbar{padding:0 15px}
-.earth-wrap{width:165px;height:165px}
-.content{padding-bottom:115px}
-h1{font-size:34px}
+.topbar{padding:0 15px}.earth-wrap{width:165px;height:165px}
+.content{padding-bottom:115px}h1{font-size:34px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-head">
     <div class="brand">ARTEM<span>ICS</span></div>
-    <button class="close-sidebar" onclick="toggleSidebar()" aria-label="Tutup sidebar">×</button>
+    <button class="close-sidebar" onclick="toggleSidebar()">×</button>
   </div>
   <div class="nav-label">WORKSPACE</div>
-  <button class="nav-btn active" onclick="goHome()"><span class="nav-icon">⌂</span>Dashboard</button>
-  <button class="nav-btn" onclick="newChat()"><span class="nav-icon">＋</span>New Chat</button>
-  <button class="nav-btn" onclick="showNotice('Explore segera hadir.')"><span class="nav-icon">◈</span>Explore</button>
-  <button class="nav-btn" onclick="showNotice('Library segera hadir.')"><span class="nav-icon">▤</span>Library</button>
+  <button class="nav-btn active" onclick="goHome(this)"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button class="nav-btn" onclick="newChat(this)"><span class="nav-icon">＋</span>New Chat</button>
+  <button class="nav-btn" onclick="showNotice('Explore segera hadir.',this)"><span class="nav-icon">◈</span>Explore</button>
+  <button class="nav-btn" onclick="showNotice('Library segera hadir.',this)"><span class="nav-icon">▤</span>Library</button>
   <div class="sidebar-bottom">
-    <button class="nav-btn" onclick="showNotice('Pengaturan segera hadir.')"><span class="nav-icon">⚙</span>Settings</button>
-    <div class="user-box">
-      <div class="avatar">U</div>
-      <div class="user-info">User<small>Personal account</small></div>
-    </div>
+    <button class="nav-btn" onclick="showNotice('Pengaturan segera hadir.',this)"><span class="nav-icon">⚙</span>Settings</button>
+    <div class="user-box"><div class="avatar">U</div><div class="user-info">User<small>Personal account</small></div></div>
   </div>
 </aside>
 
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-
 <main class="main">
   <header class="topbar">
-    <button class="menu-btn" onclick="toggleSidebar()" aria-label="Buka atau tutup sidebar">☰</button>
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
     <div class="top-brand">ARTEM<span>ICS</span></div>
     <div class="top-right">AI PLATFORM</div>
   </header>
-
   <div class="space">
-    <div class="stars"></div>
-    <div class="shooting s1"></div>
-    <div class="shooting s2"></div>
-    <div class="shooting s3"></div>
+    <div class="stars"></div><div class="shooting s1"></div>
+    <div class="shooting s2"></div><div class="shooting s3"></div>
   </div>
-
   <section class="content" id="home">
-    <div class="earth-wrap">
-      <div class="earth-glow"></div>
-      <div class="earth"></div>
-    </div>
+    <div class="earth-wrap"><div class="earth-glow"></div><div class="earth"></div></div>
     <div class="eyebrow">YOUR DIGITAL INTELLIGENCE</div>
     <h1>Halo, <span>Ardian.</span></h1>
     <p class="subtitle">WELCOME TO ARTEMICS.<br>Jelajahi ide, temukan jawaban, dan ciptakan sesuatu yang luar biasa.</p>
   </section>
-
   <section class="chat-view" id="chat"></section>
-
   <div class="prompt-area">
     <form class="prompt-box" id="promptForm">
       <input id="promptInput" type="text" placeholder="Tanyakan sesuatu kepada ARTEMICS..." autocomplete="off">
-      <button class="send" type="submit">↑</button>
+      <button class="send" id="sendButton" type="submit">↑</button>
     </form>
     <div class="footer-note">ARTEMICS AI · INTELLIGENCE BEYOND LIMITS</div>
   </div>
@@ -183,53 +134,156 @@ h1{font-size:34px}
 </div>
 
 <script>
-const sidebar=document.getElementById('sidebar');
-const overlay=document.getElementById('overlay');
-const home=document.getElementById('home');
-const chat=document.getElementById('chat');
-const input=document.getElementById('promptInput');
+const API_URL = "https://artemics-ai.rafi13ardian.workers.dev/";
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const home = document.getElementById("home");
+const chat = document.getElementById("chat");
+const input = document.getElementById("promptInput");
+const sendButton = document.getElementById("sendButton");
+
+let history = [];
+let busy = false;
 
 function toggleSidebar(){
-  sidebar.classList.toggle('closed');
-
-  if(window.innerWidth<=650){
-    overlay.classList.toggle('visible',!sidebar.classList.contains('closed'));
+  sidebar.classList.toggle("closed");
+  if(window.innerWidth <= 650){
+    overlay.classList.toggle("visible",!sidebar.classList.contains("closed"));
   }else{
-    overlay.classList.remove('visible');
+    overlay.classList.remove("visible");
   }
 }
 
-function goHome(){
-  home.classList.remove('hide');
-  chat.classList.remove('show');
-  chat.innerHTML='';
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelector('.sidebar .nav-btn').classList.add('active');
+function setActive(button){
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
 }
 
-function newChat(){goHome();input.focus()}
-function showNotice(message){alert(message)}
+function goHome(button){
+  home.classList.remove("hide");
+  chat.classList.remove("show");
+  chat.innerHTML = "";
+  history = [];
+  localStorage.removeItem("artemics-history");
+  if(button) setActive(button);
+}
 
-document.getElementById('promptForm').addEventListener('submit',e=>{
+function newChat(button){
+  goHome();
+  setActive(button);
+  input.focus();
+  if(window.innerWidth <= 650 && !sidebar.classList.contains("closed")) toggleSidebar();
+}
+
+function showNotice(message,button){
+  setActive(button);
+  alert(message);
+}
+
+function addMessage(text,type){
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+function showTyping(){
+  const div = document.createElement("div");
+  div.className = "message ai typing";
+  div.innerHTML = "<i></i><i></i><i></i>";
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+function saveHistory(){
+  try{
+    localStorage.setItem("artemics-history",JSON.stringify(history));
+  }catch(e){}
+}
+
+async function sendMessage(message){
+  if(busy) return;
+
+  busy = true;
+  sendButton.disabled = true;
+  input.disabled = true;
+
+  home.classList.add("hide");
+  chat.classList.add("show");
+
+  addMessage(message,"user");
+  const typing = showTyping();
+
+  try{
+    const response = await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:message,
+        history:history.slice(-12)
+      })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || "Gagal menghubungi ARTEMICS.");
+    }
+
+    if(!data.reply) throw new Error("AI tidak memberikan jawaban.");
+
+    typing.remove();
+    addMessage(data.reply,"ai");
+
+    history.push(
+      {role:"user",parts:[{text:message}]},
+      {role:"model",parts:[{text:data.reply}]}
+    );
+
+    saveHistory();
+
+  }catch(error){
+    typing.remove();
+    addMessage("Maaf, terjadi masalah: "+error.message,"ai error");
+  }finally{
+    busy = false;
+    sendButton.disabled = false;
+    input.disabled = false;
+    input.focus();
+    chat.scrollTop = chat.scrollHeight;
+  }
+}
+
+document.getElementById("promptForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const value=input.value.trim();
-  if(!value)return;
-
-  home.classList.add('hide');
-  chat.classList.add('show');
-
-  const userMessage=document.createElement('div');
-  userMessage.className='message user';
-  userMessage.textContent=value;
-
-  const aiMessage=document.createElement('div');
-  aiMessage.className='message ai';
-  aiMessage.textContent='Antarmuka ARTEMICS sudah siap. Hubungkan layanan AI untuk mengaktifkan jawaban sungguhan.';
-
-  chat.append(userMessage,aiMessage);
-  input.value='';
-  chat.scrollTop=chat.scrollHeight;
+  const value = input.value.trim();
+  if(!value || busy) return;
+  input.value = "";
+  await sendMessage(value);
 });
+
+function restoreHistory(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("artemics-history") || "[]");
+    if(!Array.isArray(saved)) return;
+    history = saved;
+    if(history.length){
+      home.classList.add("hide");
+      chat.classList.add("show");
+      history.forEach(item=>{
+        const text = item.parts?.map(p=>p.text || "").join("") || "";
+        if(text) addMessage(text,item.role === "user" ? "user" : "ai");
+      });
+    }
+  }catch(e){
+    history = [];
+  }
+}
+
+restoreHistory();
 </script>
 </body>
 </html>
