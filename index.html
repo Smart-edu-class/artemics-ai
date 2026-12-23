@@ -507,6 +507,34 @@ h1 span{
   to{opacity:1;transform:translateY(0)}
 }
 
+/* AI MEMORY */
+.memory-dialog{
+  width:min(520px,calc(100% - 28px));
+  max-height:82dvh;
+  margin:auto;
+  padding:0;
+  color:var(--text);
+  background:#0b1a2d;
+  border:1px solid #6cbbff55;
+  border-radius:20px;
+  box-shadow:0 25px 90px #000b;
+}
+.memory-dialog::backdrop{background:#020812bb;backdrop-filter:blur(5px)}
+.memory-inner{padding:22px}
+.memory-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.memory-head h2{font-size:20px}
+.memory-close{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:#14263b}
+.memory-help{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:16px}
+.memory-form{display:flex;gap:8px;margin-bottom:16px}
+.memory-form input{flex:1;min-width:0;background:#071426;border:1px solid #36516d;border-radius:11px;padding:11px;color:white;outline:none}
+.memory-form button{border:0;border-radius:11px;padding:0 15px;background:linear-gradient(135deg,#317cb2,#526bd0)}
+.memory-list{display:grid;gap:8px;max-height:38dvh;overflow:auto}
+.memory-item{display:flex;align-items:center;gap:10px;padding:11px;background:#12253b;border:1px solid #29415c;border-radius:11px;font-size:13px}
+.memory-item span{flex:1;overflow-wrap:anywhere}
+.memory-delete{border:0;background:transparent;color:#ffb4b4;font-size:18px;padding:4px 7px}
+.memory-empty{color:#9fb2c8;text-align:center;font-size:13px;padding:18px}
+@media(max-width:650px){.memory-inner{padding:18px}.memory-form{flex-direction:column}.memory-form button{padding:11px}}
+
 /* MOBILE */
 @media(max-width:650px){
   .sidebar{
@@ -574,6 +602,9 @@ h1 span{
   </button>
   <button class="nav-btn" onclick="newChat(this)">
     <span class="nav-icon">＋</span>New Chat
+  </button>
+  <button class="nav-btn" onclick="openMemory(this)">
+    <span class="nav-icon">✧</span>AI Memory
   </button>
   <button class="nav-btn" onclick="showNotice('Explore segera hadir.',this)">
     <span class="nav-icon">◈</span>Explore
@@ -655,6 +686,21 @@ h1 span{
 </section>
 
 <section class="chat-view" id="chat"></section>
+
+<dialog class="memory-dialog" id="memoryDialog">
+  <div class="memory-inner">
+    <div class="memory-head">
+      <h2>✧ AI Memory</h2>
+      <button class="memory-close" onclick="closeMemory()" aria-label="Tutup">×</button>
+    </div>
+    <p class="memory-help">Simpan preferensi atau konteks yang ingin ARTEMIS gunakan saat menjawab. Memori tersimpan hanya di browser/perangkat ini. Hindari menyimpan kata sandi atau informasi pribadi yang sensitif.</p>
+    <form class="memory-form" id="memoryForm">
+      <input id="memoryInput" maxlength="180" placeholder="Contoh: Aku suka penjelasan yang singkat..." autocomplete="off">
+      <button type="submit">Simpan</button>
+    </form>
+    <div class="memory-list" id="memoryList"></div>
+  </div>
+</dialog>
 
 <div class="prompt-area" id="promptArea">
   <form class="prompt-box" id="promptForm">
@@ -763,10 +809,6 @@ function goHome(button){
   home.classList.remove("hide");
   chat.classList.remove("show");
   chat.innerHTML = "";
-  history = [];
-
-  localStorage.removeItem("artemics-history");
-
   if(button) setActive(button);
 
   const seen = localStorage.getItem("artemics-welcome-seen");
@@ -809,6 +851,82 @@ function newChat(button){
 function showNotice(message,button){
   setActive(button);
   alert(message);
+}
+
+/* AI MEMORY */
+const MEMORY_KEY = "artemics-memory";
+
+function getMemories(){
+  try{
+    const value = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+    return Array.isArray(value) ? value.filter(x=>typeof x==="string") : [];
+  }catch(e){return [];}
+}
+
+function renderMemories(){
+  const list = document.getElementById("memoryList");
+  const memories = getMemories();
+  list.innerHTML = "";
+
+  if(!memories.length){
+    list.innerHTML = '<div class="memory-empty">Belum ada memori. Tambahkan hal yang ingin ARTEMIS ingat.</div>';
+    return;
+  }
+
+  memories.forEach((item,index)=>{
+    const row = document.createElement("div");
+    row.className = "memory-item";
+    const text = document.createElement("span");
+    text.textContent = item;
+    const remove = document.createElement("button");
+    remove.className = "memory-delete";
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label","Hapus memori");
+    remove.addEventListener("click",()=>{
+      const updated = getMemories();
+      updated.splice(index,1);
+      localStorage.setItem(MEMORY_KEY,JSON.stringify(updated));
+      renderMemories();
+    });
+    row.append(text,remove);
+    list.appendChild(row);
+  });
+}
+
+function openMemory(button){
+  setActive(button);
+  renderMemories();
+  document.getElementById("memoryDialog").showModal();
+  if(window.innerWidth <= 650 && !sidebar.classList.contains("closed")) toggleSidebar();
+}
+
+function closeMemory(){
+  document.getElementById("memoryDialog").close();
+}
+
+document.getElementById("memoryForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const field = document.getElementById("memoryInput");
+  const value = field.value.trim();
+  if(!value) return;
+  const memories = getMemories();
+  if(memories.length >= 20){
+    alert("Memori maksimal 20 item. Hapus salah satu untuk menambahkan yang baru.");
+    return;
+  }
+  memories.push(value);
+  localStorage.setItem(MEMORY_KEY,JSON.stringify(memories));
+  field.value = "";
+  renderMemories();
+});
+
+function buildMemoryContext(message){
+  const memories = getMemories();
+  if(!memories.length) return message;
+  return "Konteks preferensi pengguna yang disimpan dan boleh digunakan bila relevan:\n- " +
+    memories.join("\n- ") +
+    "\nGunakan konteks ini secara wajar, jangan mengulanginya jika tidak relevan.\n\nPesan pengguna: " + message;
 }
 
 /* CHAT */
@@ -857,7 +975,7 @@ async function sendMessage(message){
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
-        message:message,
+        message:buildMemoryContext(message),
         history:history.slice(-12)
       })
     });
